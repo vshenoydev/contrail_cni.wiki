@@ -1,0 +1,9 @@
+=='''Containarized VNF orchestration on Amazon EC2 running docker using OpenContrail vrouter for overlay on top of EC2 networking'''==
+
+===''' Installing OpenContrail on Amazon on EC2 instances across VPC's :'''===
+
+===''' VNF Orchestration :'''===
+
+# '''On the docker compute node bring up vMX Container. This command has to be run on the specific docker compute node.'''
+
+'''docker run --name R2 --privileged  -v $PWD:/u:ro    --env VCP=junos-vmx-x86-64-15.1I20161124_0651_ashgupta.qcow2 --env DEV="br0 br0"   --env VPCMEM=2000 --env VCPU=1   -d -t docker/vmx:1.6 ./launch.sh'''
