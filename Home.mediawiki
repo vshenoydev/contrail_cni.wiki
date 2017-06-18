@@ -162,6 +162,28 @@ To display all the CNI's for a VNF container and their connections to the vroute
  R2                      veth-1026               cni-1026                VN2
  root@ip-192-168-100-128:~/topology_manager#
 
+====''' Delete a CNI ''' ====
+
+ root@ip-192-168-100-128:~/topology_manager# ./topo_manager.py --api-server-host 10.0.0.48 --tenant-name demo list cni --name R2
+ Docker Instance         Container Interface     Vrouter interface       Network Segment
+ R2                      veth-1024               cni-1024                VN1
+ R2                      veth-1025               cni-1025                VN2
+ root@ip-192-168-100-128:~/topology_manager#
+ root@ip-192-168-100-128:~/topology_manager# ./topo_manager.py --api-server-host 10.0.0.48 --tenant-name demo del cni --name R2
+ Deleted the Virtual Machine Interface [default-domain:demo:cni-1025]
+ root@ip-192-168-100-128:~/topology_manager# ./topo_manager.py --api-server-host 10.0.0.48 --tenant-name demo list cni --name R2
+ Docker Instance         Container Interface     Vrouter interface       Network Segment
+ R2                      veth-1024               cni-1024                VN1
+ root@ip-192-168-100-128:~/topology_manager#
+
+====''' Delete a Virtual Network Segment ''' ====
+
+Inorder to delete a virtual network segment no CNIs should be connected to it.
+
+ root@ip-192-168-100-128:~/topology_manager# ./topo_manager.py --api-server-host 10.0.0.48 --tenant-name demo del net --name VN2
+ Deleted the virtual network [default-domain:demo:VN2]
+ root@ip-192-168-100-128:~/topology_manager#
+
 ====''' Display help '''====
 
  root@ip-192-168-100-128:~/topology_manager# ./topo_manager.py -h
