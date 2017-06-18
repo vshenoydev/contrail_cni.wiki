@@ -4,6 +4,14 @@
 
 ===''' VNF Orchestration :'''===
 
-# '''On the docker compute node bring up vMX Container. This command has to be run on the specific docker compute node.'''
+==== '''On the docker compute node bring up vMX Container.'''====
 
-'''docker run --name R2 --privileged  -v $PWD:/u:ro    --env VCP=junos-vmx-x86-64-15.1I20161124_0651_ashgupta.qcow2 --env DEV="br0 br0"   --env VPCMEM=2000 --env VCPU=1   -d -t docker/vmx:1.6 ./launch.sh'''
+Note : This command has to be run on the specific docker compute node.
+
+root@ip-192-168-100-128:~# docker run --name R2 --privileged  -v $PWD:/u:ro    --env VCP=junos-vmx-x86-64-15.1I20161124_0651_ashgupta.qcow2 --env DEV="br0 br0"   --env VPCMEM=2000 --env VCPU=1   -d -t docker/vmx:1.6 ./launch.sh
+2b626b18b0927d360026d61d499d6b1de8eb92e8d2494f160a7720755485e159
+
+==== ''' Create the project on Contrail. ''' ====
+root@ip-192-168-100-128:~/topology_manager# ./topo_manager.py --api-server-host 10.0.0.48 add tenant --name demo
+Created project demo
+
