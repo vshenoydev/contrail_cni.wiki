@@ -2,6 +2,56 @@
 
 === ''' Installing OpenContrail on Amazon on EC2 instances across VPC's :'''===
 
+=== ''' Installing the plugin ''' ===
+
+Note : The plugin needs to be installed on every docker compute node because the plugging of docker container to the vrouter is local to that compute node.
+
+==== ''' Clone the git repo ''' ====
+ 
+ git clone https://github.com/vshenoy83/contrail_cni.git
+
+==== ''' Install the plugin ''' ====
+
+ root@ip-10-0-0-48:~/contrail_cni# python setup.py install
+ running install
+ running bdist_egg
+ .
+ .
+ .
+ creating 'dist/contrail_cni_direct-1.0-py2.7.egg' and adding 'build/bdist.linux-x86_64/egg' to it
+ removing 'build/bdist.linux-x86_64/egg' (and everything under it)
+ Processing contrail_cni_direct-1.0-py2.7.egg
+ Copying contrail_cni_direct-1.0-py2.7.egg to /usr/local/lib/python2.7/dist-packages
+ Adding contrail-cni-direct 1.0 to easy-install.pth file
+ Installing contrail-cni-direct script to /usr/local/bin
+
+ Installed /usr/local/lib/python2.7/dist-packages/contrail_cni_direct-1.0-py2.7.egg
+ Processing dependencies for contrail-cni-direct==1.0
+ Searching for requests==2.7.0
+ Best match: requests 2.7.0
+ Adding requests 2.7.0 to easy-install.pth file
+
+ Using /usr/lib/python2.7/dist-packages
+ Finished processing dependencies for contrail-cni-direct==1.0
+
+====''' Running the plugin '''====
+
+ root@ip-10-0-0-48:~/contrail_cni# contrail-cni-direct -h
+ usage: contrail-cni-direct [-h] --api-server-host API_SERVER_HOST
+                            [--tenant-name TENANT_NAME]
+                            <Operation to be performed> ...
+
+ positional arguments:
+   <Operation to be performed>
+
+ optional arguments:
+   -h, --help            show this help message and exit
+   --api-server-host API_SERVER_HOST
+                         Contrail API server address
+   --tenant-name TENANT_NAME
+                        Tenant or the project for the configuration
+ root@ip-10-0-0-48:~/contrail_cni#
+
 ===''' VNF Orchestration :'''===
 
 ==== '''On the docker compute node bring up vMX Container.'''====
@@ -184,27 +234,3 @@ Inorder to delete a virtual network segment no CNIs should be connected to it.
  Deleted the virtual network [default-domain:demo:VN2]
  root@ip-192-168-100-128:~/topology_manager#
 
-====''' Display help '''====
-
- root@ip-192-168-100-128:~/topology_manager# ./topo_manager.py -h
- usage: topo_manager.py [-h] --api-server-host API_SERVER_HOST
-                       [--tenant-name TENANT_NAME]
-                       <Operation to be performed> ...
- positional arguments:
-   <Operation to be performed>
- optional arguments:
-   -h, --help            show this help message and exit
-   --api-server-host API_SERVER_HOST
-                        Contrail API server address
-   --tenant-name TENANT_NAME
-                        Tenant or the project for the configuration
- root@ip-192-168-100-128:~/topology_manager# ./topo_manager.py --api-server-host 10.0.0.48 --tenant-name demo add --help
- usage: topo_manager.py add [-h] <object> ...
- positional arguments:
-   <object>
-     net       Add a network segment
-     cni       Add a CNI for a docker container
-     tenant    Add a tenant(project)
- optional arguments:
-   -h, --help  show this help message and exit
- root@ip-192-168-100-128:~/topology_manager#
