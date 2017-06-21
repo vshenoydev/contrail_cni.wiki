@@ -24,13 +24,11 @@ Note : The plugin needs to be installed on every docker compute node because the
  Copying contrail_cni_direct-1.0-py2.7.egg to /usr/local/lib/python2.7/dist-packages
  Adding contrail-cni-direct 1.0 to easy-install.pth file
  Installing contrail-cni-direct script to /usr/local/bin
-
  Installed /usr/local/lib/python2.7/dist-packages/contrail_cni_direct-1.0-py2.7.egg
  Processing dependencies for contrail-cni-direct==1.0
  Searching for requests==2.7.0
  Best match: requests 2.7.0
  Adding requests 2.7.0 to easy-install.pth file
-
  Using /usr/lib/python2.7/dist-packages
  Finished processing dependencies for contrail-cni-direct==1.0
 
@@ -40,10 +38,8 @@ Note : The plugin needs to be installed on every docker compute node because the
  usage: contrail-cni-direct [-h] --api-server-host API_SERVER_HOST
                             [--tenant-name TENANT_NAME]
                             <Operation to be performed> ...
-
  positional arguments:
    <Operation to be performed>
-
  optional arguments:
    -h, --help            show this help message and exit
    --api-server-host API_SERVER_HOST
