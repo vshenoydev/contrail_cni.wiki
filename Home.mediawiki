@@ -59,14 +59,14 @@ Note : This command has to be run on the specific docker compute node.
 ----
 
 ==== ''' Create the project on Contrail. ''' ====
- root@ip-192-168-100-128:~/topology_manager# ./topo_manager.py --api-server-host 10.0.0.48 add tenant --name demo
+ root@ip-192-168-100-128:~/topology_manager# contrail-cni-direct --api-server-host 10.0.0.48 add tenant --name demo
  Created project demo
 ----
 ==== ''' Create a Virtual Network Segment. ''' ====
 
 Note : This is equivalent of a virtual Ethernet pseudowire to which container interfaces will connect. To connect two VNF's back to back connect both of them to the same VN.
 
- root@ip-192-168-100-128:~/topology_manager# ./topo_manager.py --api-server-host 10.0.0.48 --tenant-name demo add net --name VN1
+ root@ip-192-168-100-128:~/topology_manager# contrail-cni-direct --api-server-host 10.0.0.48 --tenant-name demo add net --name VN1
  Inside VN Create
  Creating Virtual Network [default-domain:demo:VN1]
  Allocated CIDR for this Virtual Network is 100.64.134.0/24
@@ -76,7 +76,7 @@ Note : This is equivalent of a virtual Ethernet pseudowire to which container in
 
 ====''' Dump the virtual network details ''' ====
 
- root@ip-192-168-100-128:~/topology_manager# ./topo_manager.py --api-server-host 10.0.0.48 --tenant-name demo show net --name VN1
+ root@ip-192-168-100-128:~/topology_manager# contrail-cni-direct --api-server-host 10.0.0.48 --tenant-name demo show net --name VN1
  {
     "virtual_network_properties": {
         "forwarding_mode": "l2",
@@ -162,7 +162,7 @@ Note : This is equivalent of a virtual Ethernet pseudowire to which container in
 
 Go to the docker compute node where the the VNF container is running , create a CNI (container network interface) and attach the CNI to the docker. This will automatically map to the 1st ethernet inside the VNF and will map to different interfaces (fxp0, em1, ge-0/0/0) depending on the veth interfaces are mapped by the VNF.
 
- root@ip-192-168-100-128:~/topology_manager# ./topo_manager.py --api-server-host 10.0.0.48 --tenant-name demo add cni --name R2 --vn VN1
+ root@ip-192-168-100-128:~/topology_manager# contrail-cni-direct --api-server-host 10.0.0.48 --tenant-name demo add cni --name R2 --vn VN1
 
  Virtual Machine  [ip-192-168-100-128-R2] not found
  Successfully creted the virtual-machine object [00be9c9e-9531-4136-98c9-d662c38e8ecc]
@@ -173,7 +173,7 @@ Go to the docker compute node where the the VNF container is running , create a 
 
 ====''' To add additional network segments and CNI's ''' ====
 
- root@ip-192-168-100-128:~/topology_manager# ./topo_manager.py --api-server-host 10.0.0.48 --tenant-name demo add net --name VN2
+ root@ip-192-168-100-128:~/topology_manager# contrail-cni-direct --api-server-host 10.0.0.48 --tenant-name demo add net --name VN2
 
  Inside VN Create
  Creating Virtual Network [default-domain:demo:VN2]
@@ -182,14 +182,14 @@ Go to the docker compute node where the the VNF container is running , create a 
  Successfully created the virtual network [default-domain:demo:VN2]
  root@ip-192-168-100-128:~/topology_manager#
 
- root@ip-192-168-100-128:~/topology_manager# ./topo_manager.py --api-server-host 10.0.0.48 --tenant-name demo add 
+ root@ip-192-168-100-128:~/topology_manager# contrail-cni-direct --api-server-host 10.0.0.48 --tenant-name demo add 
  cni --name R2 --vn VN2
  Virtual Machine  Interface [default-domain:demo:cni-1025] not found
  8d13e4e0-3bac-406f-8f59-a1dbd587cd8c
  Successfully creted the virtual-machine interface object [f1a1ec8e-e81a-4d4e-a4f5-4125cfbfd4e3]
  root@ip-192-168-100-128:~/topology_manager#
 
- root@ip-192-168-100-128:~/topology_manager# ./topo_manager.py --api-server-host 10.0.0.48 --tenant-name demo add 
+ root@ip-192-168-100-128:~/topology_manager# contrail-cni-direct --api-server-host 10.0.0.48 --tenant-name demo add 
  cni --name R2 --vn VN2
  Virtual Machine  Interface [default-domain:demo:cni-1026] not found
  7b0a1a80-ab39-4f68-9ab0-32c020c1d0a6
@@ -200,7 +200,7 @@ Go to the docker compute node where the the VNF container is running , create a 
 
 To display all the CNI's for a VNF container and their connections to the vrouter running on this local docker compute node.
 
- root@ip-192-168-100-128:~/topology_manager# ./topo_manager.py --api-server-host 10.0.0.48 --tenant-name demo list 
+ root@ip-192-168-100-128:~/topology_manager# contrail-cni-direct --api-server-host 10.0.0.48 --tenant-name demo list 
  cni --name R2
  Docker Instance         Container Interface     Vrouter interface       Network Segment
  R2                      veth-1024               cni-1024                VN1
@@ -210,14 +210,14 @@ To display all the CNI's for a VNF container and their connections to the vroute
 
 ====''' Delete a CNI ''' ====
 
- root@ip-192-168-100-128:~/topology_manager# ./topo_manager.py --api-server-host 10.0.0.48 --tenant-name demo list cni --name R2
+ root@ip-192-168-100-128:~/topology_manager# contrail-cni-direct --api-server-host 10.0.0.48 --tenant-name demo list cni --name R2
  Docker Instance         Container Interface     Vrouter interface       Network Segment
  R2                      veth-1024               cni-1024                VN1
  R2                      veth-1025               cni-1025                VN2
  root@ip-192-168-100-128:~/topology_manager#
  root@ip-192-168-100-128:~/topology_manager# ./topo_manager.py --api-server-host 10.0.0.48 --tenant-name demo del cni --name R2
  Deleted the Virtual Machine Interface [default-domain:demo:cni-1025]
- root@ip-192-168-100-128:~/topology_manager# ./topo_manager.py --api-server-host 10.0.0.48 --tenant-name demo list cni --name R2
+ root@ip-192-168-100-128:~/topology_manager# contrail-cni-direct --api-server-host 10.0.0.48 --tenant-name demo list cni --name R2
  Docker Instance         Container Interface     Vrouter interface       Network Segment
  R2                      veth-1024               cni-1024                VN1
  root@ip-192-168-100-128:~/topology_manager#
@@ -226,7 +226,7 @@ To display all the CNI's for a VNF container and their connections to the vroute
 
 Inorder to delete a virtual network segment no CNIs should be connected to it.
 
- root@ip-192-168-100-128:~/topology_manager# ./topo_manager.py --api-server-host 10.0.0.48 --tenant-name demo del net --name VN2
+ root@ip-192-168-100-128:~/topology_manager# contrail-cni-direct --api-server-host 10.0.0.48 --tenant-name demo del net --name VN2
  Deleted the virtual network [default-domain:demo:VN2]
  root@ip-192-168-100-128:~/topology_manager#
 
